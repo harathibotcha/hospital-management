@@ -7,18 +7,15 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
+
+import jakarta.servlet.http.HttpServletRequestWrapper;
+import jakarta.servlet.http.HttpServletResponseWrapper;
 
 /**
  * Servlet implementation class Login
  */
-@WebServlet("/Login")
-public class Login extends HttpServlet {
+@jakarta.servlet.annotation.WebServlet("/Login")
+public class Login extends jakarta.servlet.http.HttpServlet {
 	private static final long serialVersionUID = 1L;
        
     /**
@@ -31,14 +28,14 @@ public class Login extends HttpServlet {
 	/**
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	protected void doGet(HttpServletRequestWrapper request, HttpServletResponseWrapper response) throws jakarta.servlet.ServletException, IOException {
 		response.getWriter().append("Served at: ").append(request.getContextPath());
 	}
 
 	/**
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	protected void doPost(HttpServletRequestWrapper request, HttpServletResponseWrapper response) throws jakarta.servlet.ServletException, IOException {
 		doGet(request, response);
 		
 		PrintWriter out = response.getWriter();
@@ -54,7 +51,7 @@ public class Login extends HttpServlet {
 			ps.addBatch();
 			ResultSet rs = ps.executeQuery();
 			if(rs.next() && rs.getString("password").equals(pwd)){
-				HttpSession session = request.getSession();
+				jakarta.servlet.http.HttpSession session = request.getSession();
 				session.setAttribute("name", rs.getString("name"));
 				session.setAttribute("aid", rs.getInt("aid"));
 				response.sendRedirect("welcome.html");

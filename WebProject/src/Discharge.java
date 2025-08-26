@@ -7,17 +7,15 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+
+import jakarta.servlet.http.HttpServletRequestWrapper;
+import jakarta.servlet.http.HttpServletResponseWrapper;
 
 /**
  * Servlet implementation class Discharge
  */
-@WebServlet("/Discharge")
-public class Discharge extends HttpServlet {
+@jakarta.servlet.annotation.WebServlet("/Discharge")
+public class Discharge extends jakarta.servlet.http.HttpServlet {
 	private static final long serialVersionUID = 1L;
        
     /**
@@ -30,13 +28,13 @@ public class Discharge extends HttpServlet {
 	/**
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	protected void doGet(HttpServletRequestWrapper request, HttpServletResponseWrapper response) throws jakarta.servlet.ServletException, IOException {
 	}
 
 	/**
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	protected void doPost(HttpServletRequestWrapper request, HttpServletResponseWrapper response) throws jakarta.servlet.ServletException, IOException {
 		doGet(request, response);
 		
 		double total = 0;
